@@ -9,15 +9,15 @@ as_dwc(dwc, data, terms)
 \arguments{
 \item{dwc}{a list of standard terms and definitions created using \code{\link[=get_dwc]{get_dwc()}}.}
 
-\item{data}{a \link[tibble:tbl_df-class]{tbl_df}.}
+\item{data}{a \link[tibble:tbl_df]{tbl_df}.}
 
 \item{terms}{a vector or list of terms to be used as replacement.}
 }
 \value{
-an object of class \link[tibble:tbl_df-class]{tbl_df}.
+an object of class \link[tibble:tbl_df]{tbl_df}.
 }
 \description{
-\code{as_dwc()} rename columns in a \link[tibble:tbl_df-class]{tbl_df} using a vector of terms defined by
+\code{as_dwc()} rename columns in a \link[tibble:tbl_df]{tbl_df} using a vector of terms defined by
 Darwin Core Standard.
 }
 \details{
@@ -27,10 +27,6 @@ by the user. If \code{terms} and column names do not match in length or if \code
 are not found in Darwin Core standard, an error will be printed on \code{Console}.
 }
 \examples{
-
-# get dwc terms and definitions
-dwc <- get_dwc(type = "simple")
-
 # create a data frame with sample metadata
 my_df <- tibble::tibble(
   species = c("sp1", "sp2", "sp3"),
@@ -39,8 +35,14 @@ my_df <- tibble::tibble(
   collector = c("John", "Robert", "David")
 )
 
+\dontrun{
+# get_dwc() reads from a remote repository, so this part of the example
+# is not run automatically.
+dwc <- get_dwc(type = "simple")
+
 # rename columns
 as_dwc(dwc, my_df, terms = c("scientificName", "locality", "catalogNumber", "recordedBy"))
+}
 
 }
 \author{

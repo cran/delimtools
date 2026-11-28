@@ -12,41 +12,62 @@ status](https://www.r-pkg.org/badges/version/delimtools)](https://cran.r-project
 
 ## IMPORTANT
 
-This software is under active development, and as such cannot be assumed
-to be free of bugs or poor functionality. Always inspect results
-carefully. If you find a problem, please report it with as much detail
-as possible in [Issues](https://github.com/LegalLab/delimtools/issues).
-Unfortunately in its current form, some of the functions (`abgd_tbl()`,
-`asap_tbl()` and `mptp_tbl()`) will not work natively on Windows
-operating systems, only on Unix (MacOS, Linux). This is because third
-party binaries (executable programs) are required. We have implemented a
-Windows solution by importing results from the webservers that are
-commonly used to run these analyses, e.g. ABGD, ASAP, and
-[mPTP](https://mptp.h-its.org/). There are also difficulties with
-installing R required package dependancies to run `gmyc_tbl()` and
-`bgmyc_tbl()` because these are no longer under development and
-available on CRAN, and must be installed from archived sources. Please
-refer to <https://legallab.github.io/delimtools/articles/install.html>
-for instructions on how to install. A tutorial vignette running through
-all major package functionality is found at
-<https://legallab.github.io/delimtools/articles/delimtools.html>.
+This software is under development, and as such cannot be assumed to be
+free of bugs or poor functionality. Always inspect results carefully. If
+you find a problem, please report it with as much detail as possible in
+[Issues](https://github.com/LegalLab/delimtools/issues). The current
+version is completely stand alone, no longer depending on third party
+binaries or R dependencies no longer available on CRAN. The affected
+functions, however, retain their legacy behavior for now. Follow these
+[instructions](https://github.com/legalLab/delimtools/blob/main/installs/install.md)
+for installing the third party binaries and R dependencies.
+
+## delimtools - Announcement
+
+As of v0.3.0, `delimtools` provides native R ports for all species
+delimitation software currently supported by this package. This means
+that ABGD, ASAP, bGMYC, GMYC and mPTP—previously dependent on external
+binaries or third-party R packages—will run **entirely** within the R
+environment, with performance-critical likelihood computations handled
+by embedded C code.
+
+These R ports were developed with the assistance of Claude (Anthropic),
+under continuous human supervision. This porting process prioritized
+**fidelity to the original source code**: algorithms, likelihood
+functions, and core logic were preserved as closely as possible, with
+changes limited to what was strictly necessary for integration into the
+R/C ecosystem.
+
+This change removes the Unix-only restriction that affected several
+functions in earlier versions, making the full `delimtools` pipeline
+**available on all platforms**, including **Windows**. Users will no
+longer need to install or configure standalone executables to run any of
+the supported methods. All currently implemented wrappers (\*\_tbl()
+functions) will continue to be available for comparative purposes for
+some time, but will eventually be deprecated in the upcoming updates.
 
 ## Overview
 
-The official GitHub repository for the R package `delimtools`
-(Bittencourt et al., in prep.).
+This is the official GitHub repository for the R package `delimtools`
+([Bittencourt, Collins & Hrbek,
+2026](https://doi.org/10.1139/gen-2025-0119)).
 
-`delimtools` provides helper functions for the analysis of single-locus
-species delimitation methods such as GMYC ([Monaghan et al.,
+Single-lucus species delimitation analyses have been implemented in a
+diversity of packages that use different methods to delimit species.
+These include GMYC ([Monaghan et al.,
 2009](https://doi.org/10.1093/sysbio/syp027)), bGMYC ([Reid & Carstens,
 2012](https://doi.org/10.1186/1471-2148-12-196)), mPTP ([Kapli et al.,
-2017](https://doi.org/10.1093/bioinformatics/btx025)) and ASAP
-([Puillandre et al., 2020](https://doi.org/10.1111/1755-0998.13281)).
-These software run multiple different platforms (e.g. R, Unix,
-webservers), and also do not output their results in a consistent format
-to allow easy comparison. To address these shortcomings we have
-developed a suite of functions to standardise and simplify generating
-single-locus species delimitations.
+2017](https://doi.org/10.1093/bioinformatics/btx025)), ABGD ([Puillandre
+et al., 2011](https://doi.org/10.1111/j.1365-294X.2011.05239.x)) and
+ASAP ([Puillandre et al.,
+2020](https://doi.org/10.1111/1755-0998.13281)). These software run on
+different platforms (e.g. R, Unix, webservers), and also do not output
+their results in a consistent format to allow easy comparison. To
+address these shortcomings we have developed a suite of functions in the
+`delimtools` package that replicate the behavior of these software, and
+then standardize and simplify the output of these functions. This then
+permits comparison of the delimitation analyses, and unified
+visualization of the delimitation results.
 
 ## Dependencies
 
@@ -72,7 +93,7 @@ BiocManager::install("ggtree")
 ## Installation
 
 To install `delimtools` you may execute the following commands. We
-recommend the usage of the latest CRAN release always.
+recommend using the latest CRAN release.
 
 Latest stable version from CRAN
 
@@ -83,23 +104,27 @@ install.packages("delimtools")
 Development version from GitHub:
 
 ``` r
-devtools::install_github("LegalLab/delimtools")
+pak::pak("legalLab/delimtools")
+# or alternately
+devtools::install_github("legalLab/delimtools")
+# Windows and macOS binaries are also provided with each release
+install.packages("https://github.com/legalLab/delimtools/releases/download/v0.4.3/delimtools_0.4.3.zip", repos = NULL, type = "win.binary")
+install.packages("https://github.com/legalLab/delimtools/releases/download/v0.4.3/delimtools_0.4.3.tgz", repos = NULL, type = "mac.binary")
 ```
 
 Or a specific version via renv:
 
 ``` r
-renv::install("LegalLab/delimtools@v0.1.0")
+renv::install("legalLab/delimtools@v0.1.0")
 ```
 
 ## Examples
 
-Here, we will demonstrate plotting a single-locus species delimitation
+Here, we demonstrate plotting a single-locus species delimitation
 analysis of a *Geophagus* eartheater cichlid dataset ([Ximenes et al.,
-2021](https://doi.org/10.7717/peerj.12443)) using a variety of methods.
-A tutorial vignette running through all major package functionality is
-found at
-<https://legallab.github.io/delimtools/articles/delimtools.html>.
+2021](https://doi.org/10.7717/peerj.12443)) using a diversity of
+methods. A tutorial running through all major package functionality is
+found in the [vignette](https://legallab.github.io/delimtools/).
 
 <figure>
 <img
@@ -116,11 +141,11 @@ library(dplyr)
 # make tip label table
 tip.tab <- geophagus_info |> 
   filter(gbAccession %in% geophagus_beast@phylo$tip.label) |>
-  mutate(labs= glue::glue("{gbAccession} | {scientificName}")) |> 
+  mutate(labs = glue::glue("{gbAccession} | {scientificName}")) |> 
   select(gbAccession, labs, scientificName)
 
-# get cols
-cols <- delim_brewer(delim= geophagus_delims, package="randomcoloR", seed=42)
+# get columns
+cols <- delim_brewer(delim = geophagus_delims, package = "randomcoloR", seed = 42)
 
 # plot
 delim_autoplot(delim = geophagus_delims, 
